@@ -43,18 +43,20 @@ jobs:
           count=0
           with sync_playwright() as pw:
               b=pw.chromium.launch()
-              ctx=b.new_context(locale='en-US')
-              ctx.route('**/*',lambda r:r.abort() if r.request.resource_type in ['media','font','image'] else r.continue_())
+              ctx=b.new_context(locale='en-US',viewport={'width':1600,'height':13500})
+              ctx.route('**/*',lambda r:r.fulfill(status=200,content_type='image/svg+xml',body='<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>') if r.request.resource_type=='image' else r.abort() if r.request.resource_type in ['media','font'] else r.continue_())
               for store,period in [('','day'),('','month'),('','week'),('4','day'),('1','day'),('4','week'),('1','week'),('4','month'),('1','month')]:
                 for country in markets:
                   db=root/('index-'+country+'.json')
                   index=json.loads(db.read_text()) if db.exists() else {}
+                  logoFile=root/('logos-'+country+'.json')
+                  logos=json.loads(logoFile.read_text()) if logoFile.exists() else {}
                   data={}
                   key=f'{period}-{dates[period]}-{store or 0}-{country}'
                   file=root/(key+'.json')
                   if file.exists(): data=json.loads(file.read_text())
                   for tag in tags:
-                      if __import__('os').getenv('GITHUB_EVENT_NAME')=='push' and tag in data:
+                      if __import__('os').getenv('GITHUB_EVENT_NAME')=='push' and tag in data and all(row[5] in logos for chart in data[tag] for row in chart):
                           completed+=1
                           continue
                       page=ctx.new_page()
@@ -66,6 +68,7 @@ jobs:
                           page.wait_for_timeout(1700)
                           header=page.locator('body').inner_text().splitlines()[:50]
                           assert country in [x.strip() for x in header], 'market not confirmed '+str(header[:29])
+                          icons=page.locator('.g-item').evaluate_all('''els=>els.map(e=>[e.querySelector('.g-app-name')?.href,e.querySelector('img.application-image')?.getAttribute('src')])''')
                           rows=page.locator('.g-item').evaluate_all('''els=>els.filter(e=>e.querySelector('.g-app-name')).map(e=>{let a=e.querySelector('.g-app-name'),d=e.querySelector('.diff-up'),n=e.querySelector('.top-position-number');return [+n.innerText,a.innerText,e.querySelector('.app-description')?.innerText.split('\\n').slice(1).join(' '),Number(d?.textContent)||0,e.innerText.split('\\n').at(-1),a.href]})''')
                           sizes=page.locator('.rows-wrap > .col').evaluate_all("cs=>cs.map(c=>c.querySelectorAll('.g-item .g-app-name').length)")
                           assert len(sizes)==3 and sizes[0] and sum(sizes)==len(rows), sizes
@@ -77,6 +80,9 @@ jobs:
                           it=iter(charts)
                           charts=[next(it) if size else [] for size in sizes]
                           assert list(map(len,charts))==sizes
+                          for href,src in icons:
+                              if href and src and src.startswith(('https://images.appmagic.rocks/','https://play-lh.googleusercontent.com/','https://is1-ssl.mzstatic.com/')): logos[href]=src
+                          print('Icons',key,tag,sum(r[5] in logos for r in rows),len(rows),flush=True)
                           data[tag]=charts
                           count+=1
                           completed+=1
@@ -87,6 +93,7 @@ jobs:
                       if not completed and not data and tag==tags[2]: raise SystemExit('No verified results')
                       time.sleep(1)
                   if data:
+                      logoFile.write_text(json.dumps(logos,ensure_ascii=False))
                       file.write_text(json.dumps(data,ensure_ascii=False))
                       index[key]=list(data)
                       db.write_text(json.dumps(index,ensure_ascii=False))
