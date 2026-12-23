@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          ref: main
       - run: |
           python -m pip install playwright==1.56.0
           python -m playwright install chromium
@@ -41,6 +42,7 @@ jobs:
                   file=root/(key+'.json')
                   if file.exists(): data=json.loads(file.read_text())
                   for tag in tags:
+                      if __import__('os').getenv('GITHUB_EVENT_NAME')=='push' and tag in data: continue
                       page=ctx.new_page()
                       try:
                           url='https://appmagic.rocks/top-charts/apps?tag='+tag+'&aggregation='+period+'&date='+str(dates[period])+('&store='+store if store else '')
@@ -49,19 +51,23 @@ jobs:
                           page.wait_for_selector('.g-item .g-app-name',timeout=18000)
                           page.wait_for_timeout(1700)
                           rows=page.locator('.g-item').evaluate_all('''els=>els.filter(e=>e.querySelector('.g-app-name')).map(e=>{let a=e.querySelector('.g-app-name'),d=e.querySelector('.diff-up'),n=e.querySelector('.top-position-number');return [+n.innerText,a.innerText,e.querySelector('.app-description')?.innerText.split('\\n').slice(1).join(' '),Number(d?.textContent)||0,e.innerText.split('\\n').at(-1),a.href]})''')
+                          sizes=page.locator('.rows-wrap > .col').evaluate_all("cs=>cs.map(c=>c.querySelectorAll('.g-item .g-app-name').length)")
+                          assert len(sizes)==3 and sizes[0] and sum(sizes)==len(rows), sizes
                           charts=[]
                           for row in rows:
                               if row[0]==1: charts.append([])
                               assert row[0]==len(charts[-1])+1 and row[1]
                               charts[-1].append(row)
-                          assert len(charts)==3 and all(charts)
+                          it=iter(charts)
+                          charts=[next(it) if size else [] for size in sizes]
+                          assert list(map(len,charts))==sizes
                           data[tag]=charts
                           count+=1
-                          print(key,tag,[x[0][1] for x in charts],flush=True)
+                          print(key,tag,[x[0][1] if x else 'empty' for x in charts],flush=True)
                       except Exception as e:
                           print('Missing',key,tag,str(e)[:160],page.title(),flush=True)
                       finally: page.close()
-                      if not count and tag==tags[2]: raise SystemExit('No verified results')
+                      if not count and not data and tag==tags[2]: raise SystemExit('No verified results')
                       time.sleep(1)
                   if data:
                       file.write_text(json.dumps(data,ensure_ascii=False))
@@ -70,11 +76,11 @@ jobs:
               b.close()
           PY
       - name: Archive validated charts
-        if: always() && hashFiles('data/index.json') != ''
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test -f data/index.json
+          test -f data/index.json || exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/*.json
