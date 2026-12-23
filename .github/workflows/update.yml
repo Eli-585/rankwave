@@ -1,0 +1,85 @@
+name: Rankwave daily
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/update.yml']
+permissions:
+  contents: write
+concurrency: rankwave-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium
+      - name: Read public charts
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,datetime,time,pathlib
+          tags=["244792,243926","243516,244823","243490","243490,244795","243490,244797","243490,243700","243490,45","243490,244677","243490,244708","243490,244709","88"]
+          day=datetime.date.today()-datetime.timedelta(days=1)
+          dates={'day':day,'week':day-datetime.timedelta(days=day.weekday()),'month':day.replace(day=1)}
+          root=pathlib.Path('data'); root.mkdir(exist_ok=True)
+          db=root/'index.json'
+          index=json.loads(db.read_text()) if db.exists() else {}
+          count=0
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              ctx=b.new_context(locale='en-US')
+              ctx.route('**/*',lambda r:r.abort() if r.request.resource_type in ['media','font','image'] else r.continue_())
+              for store,period in [('','day'),('','month'),('','week'),('4','day'),('1','day'),('4','week'),('1','week'),('4','month'),('1','month')]:
+                  data={}
+                  key=f'{period}-{dates[period]}-{store or 0}'
+                  file=root/(key+'.json')
+                  if file.exists(): data=json.loads(file.read_text())
+                  for tag in tags:
+                      page=ctx.new_page()
+                      try:
+                          url='https://appmagic.rocks/top-charts/apps?tag='+tag+'&aggregation='+period+'&date='+str(dates[period])+('&store='+store if store else '')
+                          res=page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                          if res.status in (403,429): raise SystemExit('Access limited '+str(res.status))
+                          page.wait_for_selector('.g-item .g-app-name',timeout=18000)
+                          page.wait_for_timeout(1700)
+                          rows=page.locator('.g-item').evaluate_all('''els=>els.filter(e=>e.querySelector('.g-app-name')).map(e=>{let a=e.querySelector('.g-app-name'),d=e.querySelector('.diff-up'),n=e.querySelector('.top-position-number');return [+n.innerText,a.innerText,e.querySelector('.app-description')?.innerText.split('\\n').slice(1).join(' '),Number(d?.textContent)||0,e.innerText.split('\\n').at(-1),a.href]})''')
+                          charts=[]
+                          for row in rows:
+                              if row[0]==1: charts.append([])
+                              assert row[0]==len(charts[-1])+1 and row[1]
+                              charts[-1].append(row)
+                          assert len(charts)==3 and all(charts)
+                          data[tag]=charts
+                          count+=1
+                          print(key,tag,[x[0][1] for x in charts],flush=True)
+                      except Exception as e:
+                          print('Missing',key,tag,str(e)[:160],page.title(),flush=True)
+                      finally: page.close()
+                      if not count and tag==tags[2]: raise SystemExit('No verified results')
+                      time.sleep(1)
+                  if data:
+                      file.write_text(json.dumps(data,ensure_ascii=False))
+                      index[key]=list(data)
+                      db.write_text(json.dumps(index,ensure_ascii=False))
+              b.close()
+          PY
+      - name: Archive validated charts
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f data/index.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/*.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh public app rankings'
+          gh auth setup-git
+          git pull --rebase origin main
+          git push origin HEAD:main
