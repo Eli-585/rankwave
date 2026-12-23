@@ -10,10 +10,10 @@ permissions:
 concurrency: rankwave-refresh
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - run: |
@@ -70,7 +70,7 @@ jobs:
               b.close()
           PY
       - name: Archive validated charts
-        if: always()
+        if: always() && hashFiles('data/index.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
