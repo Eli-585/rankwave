@@ -11,7 +11,13 @@ concurrency: rankwave-refresh
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        markets: ['US GB', 'JP DE', 'KR FR']
+    env:
+      MARKETS: ${{ matrix.markets }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -21,35 +27,45 @@ jobs:
           python -m pip install playwright==1.56.0
           python -m playwright install chromium
       - name: Read public charts
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright
           import json,datetime,time,pathlib
-          tags=["244792,243926","243516,244823","243490","243490,244795","243490,244797","243490,243700","243490,45","243490,244677","243490,244708","243490,244709","88"]
+          tags=["244792,243926","243516,244823","243490","243490,244795","243490,244797","243490,243700"]
           day=datetime.date.today()-datetime.timedelta(days=1)
           dates={'day':day,'week':day-datetime.timedelta(days=day.weekday()),'month':day.replace(day=1)}
           root=pathlib.Path('data'); root.mkdir(exist_ok=True)
-          db=root/'index.json'
-          index=json.loads(db.read_text()) if db.exists() else {}
+          import os
+          markets=os.environ['MARKETS'].split()
+          completed=0
           count=0
           with sync_playwright() as pw:
               b=pw.chromium.launch()
               ctx=b.new_context(locale='en-US')
               ctx.route('**/*',lambda r:r.abort() if r.request.resource_type in ['media','font','image'] else r.continue_())
               for store,period in [('','day'),('','month'),('','week'),('4','day'),('1','day'),('4','week'),('1','week'),('4','month'),('1','month')]:
+                for country in markets:
+                  db=root/('index-'+country+'.json')
+                  index=json.loads(db.read_text()) if db.exists() else {}
                   data={}
-                  key=f'{period}-{dates[period]}-{store or 0}'
+                  key=f'{period}-{dates[period]}-{store or 0}-{country}'
                   file=root/(key+'.json')
                   if file.exists(): data=json.loads(file.read_text())
                   for tag in tags:
-                      if __import__('os').getenv('GITHUB_EVENT_NAME')=='push' and tag in data: continue
+                      if __import__('os').getenv('GITHUB_EVENT_NAME')=='push' and tag in data:
+                          completed+=1
+                          continue
                       page=ctx.new_page()
                       try:
-                          url='https://appmagic.rocks/top-charts/apps?tag='+tag+'&aggregation='+period+'&date='+str(dates[period])+('&store='+store if store else '')
+                          url='https://appmagic.rocks/top-charts/apps?tag='+tag+'&country='+country+'&aggregation='+period+'&date='+str(dates[period])+('&store='+store if store else '')
                           res=page.goto(url,wait_until='domcontentloaded',timeout=30000)
                           if res.status in (403,429): raise SystemExit('Access limited '+str(res.status))
                           page.wait_for_selector('.g-item .g-app-name',timeout=18000)
                           page.wait_for_timeout(1700)
+                          header=page.locator('body').inner_text().splitlines()[:50]
+                          assert country in [x.strip() for x in header], 'market not confirmed '+str(header[:29])
                           rows=page.locator('.g-item').evaluate_all('''els=>els.filter(e=>e.querySelector('.g-app-name')).map(e=>{let a=e.querySelector('.g-app-name'),d=e.querySelector('.diff-up'),n=e.querySelector('.top-position-number');return [+n.innerText,a.innerText,e.querySelector('.app-description')?.innerText.split('\\n').slice(1).join(' '),Number(d?.textContent)||0,e.innerText.split('\\n').at(-1),a.href]})''')
                           sizes=page.locator('.rows-wrap > .col').evaluate_all("cs=>cs.map(c=>c.querySelectorAll('.g-item .g-app-name').length)")
                           assert len(sizes)==3 and sizes[0] and sum(sizes)==len(rows), sizes
@@ -63,29 +79,38 @@ jobs:
                           assert list(map(len,charts))==sizes
                           data[tag]=charts
                           count+=1
+                          completed+=1
                           print(key,tag,[x[0][1] if x else 'empty' for x in charts],flush=True)
                       except Exception as e:
                           print('Missing',key,tag,str(e)[:160],page.title(),flush=True)
                       finally: page.close()
-                      if not count and not data and tag==tags[2]: raise SystemExit('No verified results')
+                      if not completed and not data and tag==tags[2]: raise SystemExit('No verified results')
                       time.sleep(1)
                   if data:
                       file.write_text(json.dumps(data,ensure_ascii=False))
                       index[key]=list(data)
                       db.write_text(json.dumps(index,ensure_ascii=False))
+                if store=='' and period=='day' and count:
+                    import subprocess
+                    subprocess.run(['bash','-ec',"git config user.name 'github-actions[bot]'\ngit config user.email '41898282+github-actions[bot]@users.noreply.github.com'\ngh auth setup-git\ngit add data/*.json\ngit diff --cached --quiet && exit 0\ngit commit -m \"Update $MARKETS rankings\"\nfor retry in 1 2 3 4; do\ngit pull --rebase origin main\ngit push origin HEAD:main && exit 0\nsleep $((retry*4))\ndone\nexit 1"],check=True)
               b.close()
+          print('Verified combinations',completed,flush=True)
+          if completed!=108: raise SystemExit('Some charts missing')
           PY
       - name: Archive validated charts
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test -f data/index.json || exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          gh auth setup-git
           git add data/*.json
           git diff --cached --quiet && exit 0
-          git commit -m 'Refresh public app rankings'
-          gh auth setup-git
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git commit -m "Update $MARKETS rankings"
+          for retry in 1 2 3 4; do
+            git pull --rebase origin main
+            git push origin HEAD:main && exit 0
+            sleep $((retry*4))
+          done
+          exit 1
