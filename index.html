@@ -1,12 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rankwave · 海外应用榜单</title>
+﻿<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rankwave · 海外应用榜单</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,'Microsoft Yahei',sans-serif;background:#f4f6fa;color:#17243b}header,nav,.line,.row,.tabs{display:flex;align-items:center;gap:10px}header{background:#12263a;color:#fff;padding:16px 4%}header b{font-size:23px;letter-spacing:-1px}svg{width:34px}header span{color:#bccee2}header a{margin-left:auto;color:#96eccd}a{color:#2259a0;text-decoration:none}a:hover{text-decoration:underline}main{max-width:1550px;margin:26px auto;padding:0 4%}h1{font-size:26px;margin:0}.line{justify-content:space-between;flex-wrap:wrap}nav{flex-wrap:wrap;background:white;padding:15px;border-radius:14px;border:1px solid #e0e6ee;margin:20px 0 12px}select,button,input{font:inherit;color:inherit;background:white;padding:9px 12px;border:1px solid #dae1e9;border-radius:8px;max-width:100%}button,select{cursor:pointer}button:hover,select:hover{border-color:#468d94}.on{background:#126d69;color:white;border-color:#126d69}.tabs{gap:4px;flex-wrap:wrap}.tabs button{padding:7px 14px}label{display:grid;gap:5px;font-size:13px;color:#53657b;flex:auto}label select{font-size:15px;color:#17243b}small,p,footer{font-size:13px;color:#607085}#status{margin:10px 0 18px}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin:16px 0}article{background:white;border:1px solid #dfe5ee;border-radius:14px;min-width:0}h3{position:sticky;z-index:1;top:0;background:var(--t);border-radius:14px 14px 0 0;padding:14px;margin:0;font-size:16px}h3 small{float:right;font-weight:500}.row{padding:14px 11px;border-top:1px solid #edf0f4;gap:9px;font-variant-numeric:tabular-nums}.row:hover{background:#f7fafc}.row em{font:600 14px system-ui;color:#718199;width:30px;text-align:center}.row:nth-child(-n+4) em{background:var(--t);color:#182942;padding:5px 0;border-radius:8px}.app{flex:1;min-width:0;font-weight:600}.app a{color:inherit}.app span,.app small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.app small{font-weight:400}.row b{color:#788599;font-size:14px}.row .up{color:#04825b}.row .down{color:#c64748}article p{padding:18px}footer{padding:18px 0}.notice{padding:26px;background:white;border:1px solid #dde5ef;border-radius:14px;grid-column:1/-1}#source{font-weight:600}#cards.single{grid-template-columns:1fr}@media(max-width:960px){#cards{grid-template-columns:1fr}header span{display:none}nav label{width:45%}nav label:first-child{width:100%}main{margin:16px auto}input{width:100%}h1{font-size:22px}.tabs button{padding:7px 10px}}
-dialog{border:0;border-radius:16px;padding:24px;width:min(450px,94vw);color:#182942}dialog::backdrop{background:#13203966}.trend{border:none;font-size:13px;background:#f0f5f8;color:#295a78;padding:4px 6px}.trend:hover{background:#dbe6f1}.bar{height:8px;border-radius:9px;background:#169e91;flex:1}#past .row{padding:11px 0} .row{gap:7px;padding:12px 9px}.logo{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:10px;overflow:hidden;background:var(--t);color:#385177;font-weight:650;position:relative;box-shadow:0 0 0 1px #1023440b}.logo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;background:white}.row em{flex:none;width:26px}.row b,.trend{flex:none}@media(max-width:1200px) and (min-width:961px){.logo{width:32px;height:32px}.row{gap:5px;padding-inline:6px}.trend{padding-inline:3px}}@media(max-width:420px){.logo{width:34px;height:34px}.row{gap:6px}} </style>
-<header><svg viewBox="0 0 36 30"><path d="M2 24L11 10 18 21 30 4M22 4H31V13" fill="none" stroke="#89ebbf" stroke-width="4"/></svg><b>Rankwave</b><span>海外应用观察</span><a id="source" target="_blank" rel="noopener">AppMagic 原榜 ↗</a></header>
-<dialog id="hist"><form method="dialog"><button style="float:right">关闭</button></form><strong id="titleH"></strong><p id="descH"></p><div id="past"></div></dialog><main><div class="line"><h1>应用排行榜</h1><div class="tabs" id="period"></div></div>
+dialog{border:0;border-radius:16px;padding:24px;width:min(450px,94vw);color:#182942}dialog::backdrop{background:#13203966}.trend{border:none;font-size:13px;background:#f0f5f8;color:#295a78;padding:4px 6px}.trend:hover{background:#dbe6f1}.bar{height:8px;border-radius:9px;background:#169e91;flex:1}#past .row{padding:11px 0} .row{gap:7px;padding:12px 9px}.logo{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:10px;overflow:hidden;background:var(--t);color:#385177;font-weight:650;position:relative;box-shadow:0 0 0 1px #1023440b}.logo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;background:white}.row em{flex:none;width:26px}.row b,.trend{flex:none}@media(max-width:1200px) and (min-width:961px){.logo{width:32px;height:32px}.row{gap:5px;padding-inline:6px}.trend{padding-inline:3px}}@media(max-width:420px){.logo{width:34px;height:34px}.row{gap:6px}} header a{white-space:nowrap}header{flex-wrap:wrap}#flags,#compare{margin:16px 0;display:flex;flex-wrap:wrap;gap:6px}.mark{display:inline-block;font:600 11px system-ui;padding:2px 5px;margin:3px 3px 0 0;border-radius:5px;background:#e2eefc;color:#235c9a}.m2{background:#efe8ff;color:#6734a5}.m3,.m4{background:#d9f6eb;color:#027455}.m5{background:#ffe4e4;color:#b53232}.trend{display:flex;border-radius:8px;margin-left:auto}#panel{max-width:930px;margin:auto;padding:20px}#panel table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #edf1f6}#compare input{width:auto}#panel svg{font:13px system-ui;fill:#617387}#cards.single .row:has(.mark){flex-wrap:wrap}</style>
+<header><svg viewBox="0 0 36 30"><path d="M2 24L11 10 18 21 30 4M22 4H31V13" fill="none" stroke="#89ebbf" stroke-width="4"/></svg><b>Rankwave</b><span>海外应用观察</span><a href="./">榜单</a><a href="./#radar">异动雷达</a><a id="source" target="_blank" rel="noopener">AppMagic 原榜 ↗</a></header>
+<main><div class="line"><h1>应用排行榜</h1><div class="tabs" id="period"></div></div>
 <nav><label>品类<select id="cat"></select></label><label>地区<select id="market"></select></label><label>商店<select id="store"><option value="0">双端合计</option><option value="4">App Store</option><option value="1">Google Play</option></select></label><label>归档日期<select id="date"></select></label><label>排名变化<select id="sort"><option>原榜顺序</option><option>涨幅最大</option><option>跌幅最大</option></select></label></nav>
-<p id="status" role="status">正在读取归档…</p><div class="line"><div class="tabs" id="tabs"></div><input id="query" type="search" placeholder="搜索应用或开发者" aria-label="搜索应用或开发者"></div><div id="cards"></div>
-<footer>数据来自 AppMagic 公开榜单 · 箭头沿用原榜同期比较，横线表示没有可用箭头。每周从周一开始，月榜从当月 1 日起算。当期周榜、月榜为累计值。<br>美国、英国、德国、法国、日本、韩国按日归档。<a href="https://github.com/Eli-585/rankwave/actions/workflows/update.yml" target="_blank" rel="noopener">查看采集状态</a></footer></main>
+<p id="status" role="status">正在读取归档…</p><div class="line"><div class="tabs" id="tabs"></div><input id="query" type="search" placeholder="搜索应用或开发者" aria-label="搜索应用或开发者"></div><div class="tabs" id="flags"></div><div id="cards"></div>
+<footer>飙升 / 骤降为本期变动至少 20 名。首次发现仅统计归档开始后新增产品，连涨 3 天需连续 4 天名次。<br>数据来自 AppMagic 公开榜单 · 箭头沿用原榜同期比较，横线表示没有可用箭头。每周从周一开始，月榜从当月 1 日起算。当期周榜、月榜为累计值。<br>美国、英国、德国、法国、日本、韩国按日归档。<a href="https://github.com/Eli-585/rankwave/actions/workflows/update.yml" target="_blank" rel="noopener">查看采集状态</a></footer></main>
 <script>
 const tags=["244792,243926","243516,244823","243490","243490,244795","243490,244797","243490,243700"],names='生成式 AI|个人健康与健身|生活方式与服务 · 全部|兴趣爱好服务|家居与园艺服务|生活方式与服务 · 其他'.split('|'),countries=["US","JP","KR","GB","DE","FR"],titles=['下载榜','收入榜','推荐榜'],periods=['day','week','month'],el=id=>document.getElementById(id),cat=el('cat'),market=el('market'),shop=el('store'),dateBox=el('date'),cards=el('cards'),info=el('status'),source=el('source'),search=el('query'),sort=el('sort'),base='https://raw.githubusercontent.com/Eli-585/rankwave/main/data/'
 const reg=new Intl.DisplayNames('zh',{type:'region'});countries.forEach(c=>market.add(new Option(reg.of(c)+' · '+c,c)));names.forEach((n,i)=>cat.add(new Option(n,tags[i])))
@@ -17,17 +17,142 @@ let logos={},logoCache={};function logo(url,n){let src=logos[url],letter=esc(Arr
 cards.addEventListener('error',e=>{let img=e.target;if(img.tagName!=='IMG')return;let raw=img.src.split('?uri=')[1];if(raw&&/^https:\/\/(?:is[0-9]+-ssl\.mzstatic\.com|play-lh\.googleusercontent\.com)\//.test(raw)){img.src=raw}else img.remove()},true)
 const hiddenAIIds=new Set(["6760173601","6448311069","6473753684","com.google.android.apps.bard","6670324846","6480136315","com.facebook.stella","6803276000","com.microsoft.office.officehubrow","6738049229","com.google.android.apps.labs.whisk","1668000334","6737597349","com.google.android.apps.labs.language.tailwind","ai.app.ai","co.appnation.geniechat","6447604690","1559479889","open.chat.gpt.aichat.bot.free.app","com.aicouple.photogenerator.couplephoto","6451396274","1667518571","6477489729","1558240027","541164041","6751294549","6737527615","1658377526","6711347033","com.facebook.aura","com.openai.chatgpt","com.anthropic.claude","com.suno.android","ai.x.grok","com.anthropic.aibo","kling.ai.video.chat","ai.perplexity.app.android","com.deepseek.chat","com.ai.avatar.face.portrait.app","com.smartwidgetlabs.chatgpt","com.elven.video"]),hiddenAIPairs=new Set(["muse from meta|meta platforms, inc. (meta platforms (formerly facebook, inc.))","chatgpt|openai opco, llc","claude by anthropic|anthropic pbc","google gemini|google llc","grok|x corp. (spacex)","suno - ai songs & music maker|suno, inc.","meta ai|meta platforms, inc. (meta platforms (formerly facebook, inc.))","claude duet by anthropic|anthropic pbc","microsoft copilot|microsoft corporation","kling ai: ai image&video maker|kling ai pte. ltd.","google flow|google llc","perplexity: ai agent & search|perplexity ai, inc.","deepseek - ai assistant|杭州深度求索人工智能基础技术研究有限公司","gemini notebook|google llc","chatbot app - ai assistant|tapsuite (hubx)","chatbot ai assistant - genie|appnation as (appnation)","ai photo video editor, enhance|cool summer limited","chat smith: ai chatbot & agent|chat smith opco","open chat - ai bot app|acetools team","emberly: ai photo generator|atq - ai lab","videogpt - ai video generator|eleventhirteen llc","ai chat assistant – chatnow|tappz"])
 function excludedAI(r){return cat.value==='244792,243926'&&(hiddenAIIds.has(String(r[5]).split(/[?#]/)[0].split('/').filter(Boolean).pop())||hiddenAIPairs.has([r[1],r[2]].join('|').toLowerCase()))}
-function show(){buttons('tabs',['全部',...titles],tab,i=>{tab=i;show()});if(!current)return;cards.className=tab?'single':'';cards.innerHTML='';current.forEach((rows,i)=>{if(tab&&tab!==i+1)return;let kept=rows.filter(r=>!excludedAI(r));let list=kept.filter(r=>(r[1]+' '+r[2]).toLowerCase().includes(search.value.trim().toLowerCase()));if(sort.selectedIndex)list.sort((a,b)=>(a[3]-b[3])*(sort.selectedIndex===1?-1:1));let html=list.map(([rank,n,p,d,v,url])=>{let value=!/^[<>$€£¥~≈0-9]/.test(v)||v===n||v===p||v===String(p).split(' （')[0]?'':v;let name=String(url).startsWith('https://appmagic.rocks/')?'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(n)+'</a>':esc(n);return '<div class="row"><em>'+rank+'</em>'+logo(url,n)+'<div class="app"><span title="'+esc(n)+'">'+name+'</span><small title="'+esc(p)+'">'+esc(p)+'</small><small>'+esc(value)+'</small></div><b class="'+(d>0?'up':d<0?'down':'')+'">'+(d>0?'↑ '+d:d<0?'↓ '+(-d):'—')+'</b><button type="button" class="trend" data-list="'+i+'" data-rank="'+rank+'">趋势</button></div>'}).join('');cards.insertAdjacentHTML('beforeend','<article style="--t:'+['#d9f3eb','#dfe9ff','#ffedc9'][i]+'"><h3>'+titles[i]+'<small>'+(kept.length!==rows.length?'显示 '+kept.length+' 款 · 原排名':rows.length?'TOP '+rows.length:'暂无数据')+'</small></h3>'+(html||(rows.length&&!kept.length?'<p>该榜产品均已隐藏</p>':rows.length?'<p>没有匹配的应用</p>':'<p>原榜本期暂无可用排名</p>'))+'</article>')})}
-let requestId=0
-cards.onclick=async e=>{
- const button=e.target.closest('button.trend');if(!button||!current)return
- const req=++requestId,i=+button.dataset.list,r=current[i][+button.dataset.rank-1],tag=cat.value,history=Array.from(dateBox.options).map(x=>x.value).filter(x=>x<=dateBox.value).slice(0,7),past=el('past');past.replaceChildren();el('titleH').textContent=r[1];el('descH').textContent=reg.of(market.value)+' · '+titles[i]+' · '+names[cat.selectedIndex]+' · '+shop.selectedOptions[0].text+' · 最近 '+history.length+' 期。'+(history.length===1?'目前仅有一期，箭头来自原榜。':'条形越长，名次越靠前。');el('hist').showModal()
- for(let k of history){if(req!==requestId||!el('hist').open)return;let label=k.split('-').slice(1,4).join('-'),value='读取失败',len=0;try{let a=cache[k]??=await read(k),match=a[tag][i].find(x=>r[5]&&x[5]?x[5]===r[5]:x[1]===r[1]&&x[2]===r[2]);value=match?'#'+match[0]:'未在榜内';len=match?Math.max(1,101-match[0]):0}catch{}if(req===requestId)past.insertAdjacentHTML('beforeend','<div class="row"><small>'+esc(label)+'</small><div style="flex:1"><div class="bar" style="width:'+len+'%"></div></div><b>'+value+'</b></div>')}
-}
+function show(){filters();buttons('tabs',['全部',...titles],tab,i=>{tab=i;show()});if(!current)return;cards.className=tab?'single':'';cards.innerHTML='';current.forEach((rows,i)=>{if(tab&&tab!==i+1)return;let kept=rows.filter(r=>!excludedAI(r));let list=kept.filter(r=>!signal||getFlags(r,i).includes(signal)).filter(r=>(r[1]+' '+r[2]).toLowerCase().includes(search.value.trim().toLowerCase()));if(sort.selectedIndex)list.sort((a,b)=>(a[3]-b[3])*(sort.selectedIndex===1?-1:1));let html=list.map((r)=>{let [rank,n,p,d,v,url]=r;let value=!/^[<>$€£¥~≈0-9]/.test(v)||v===n||v===p||v===String(p).split(' （')[0]?'':v;let name=String(url).startsWith('https://appmagic.rocks/')?'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(n)+'</a>':esc(n);return '<div class="row"><em>'+rank+'</em>'+htmlLink(r)+'<div class="app"><span title="'+esc(n)+'">'+name+'</span><small title="'+esc(p)+'">'+esc(p)+'</small><small>'+esc(value)+'</small>'+badge(getFlags(r,i))+'</div><b class="'+(d>0?'up':d<0?'down':'')+'">'+(d>0?'↑ '+d:d<0?'↓ '+(-d):'—')+'</b>'+trend(r,i)+'</div>'}).join('');cards.insertAdjacentHTML('beforeend','<article style="--t:'+['#d9f3eb','#dfe9ff','#ffedc9'][i]+'"><h3>'+titles[i]+'<small>'+(kept.length!==rows.length?'显示 '+kept.length+' 款 · 原排名':rows.length?'TOP '+rows.length:'暂无数据')+'</small></h3>'+(html||(rows.length&&!kept.length?'<p>该榜产品均已隐藏</p>':rows.length?'<p>没有匹配的应用</p>':'<p>原榜本期暂无可用排名</p>'))+'</article>')})}
 async function read(file){for(const prefix of ['./data/',base]){try{const res=await fetch(prefix+file+'.json?v='+Math.floor(Date.now()/300000),{cache:'no-store'});if(res.ok)return await res.json()}catch{}}throw Error('Archive unavailable')}
 function dates(){buttons('period',['日','周','月'],period,i=>{period=i;dates()});dateBox.replaceChildren();Object.keys(index).sort().reverse().filter(k=>k.startsWith(periods[period]+'-')&&k.endsWith('-'+shop.value+'-'+market.value)&&index[k].includes(cat.value)).forEach(k=>dateBox.add(new Option(k.split('-').slice(1,period===2?3:4).join('-'),k)));if(!dateBox.length)dateBox.add(new Option('暂无归档',''));load()}
-async function load(){let id=++seq,k=dateBox.value,tag=cat.value,d=k.split('-').slice(1,4).join('-');current=null;cards.replaceChildren();show();source.href='https://appmagic.rocks/top-charts/apps?tag='+tag+'&aggregation='+periods[period]+(d?'&date='+d:'')+(shop.value==='0'?'':'&store='+shop.value)+(market.value?'&country='+market.value:'');info.textContent='正在读取榜单…';function notice(s){info.textContent=s;cards.innerHTML='<div class="notice"><a target="_blank" rel="noopener" href="'+esc(source.href)+'">在 AppMagic 查看所选条件</a></div>'}if(!k)return notice('当前条件暂未完成归档，可切换到双端合计日榜或查看原榜。');try{let data=cache[k]??=await read(k);if(id!==seq)return;if(!data[tag])throw Error();current=data[tag];info.textContent=names[cat.selectedIndex]+'　/　'+reg.of(market.value)+'　/　'+shop.selectedOptions[0].text+'　·　'+d+[' 日榜',' 起的周榜',' 起的月榜'][period];show()}catch{if(id===seq)notice('暂时无法读取归档，请稍后刷新。')}}
+async function load(){let id=++seq,k=dateBox.value,tag=cat.value,d=k.split('-').slice(1,4).join('-');current=null;cards.replaceChildren();show();source.href='https://appmagic.rocks/top-charts/apps?tag='+tag+'&aggregation='+periods[period]+(d?'&date='+d:'')+(shop.value==='0'?'':'&store='+shop.value)+(market.value?'&country='+market.value:'');info.textContent='正在读取榜单…';function notice(s){info.textContent=s;cards.innerHTML='<div class="notice"><a target="_blank" rel="noopener" href="'+esc(source.href)+'">在 AppMagic 查看所选条件</a></div>'}if(!k)return notice('当前条件暂未完成归档，可切换到双端合计日榜或查看原榜。');try{let data=cache[k]??=await read(k);if(id!==seq)return;if(!data[tag])throw Error();current=data[tag];historyFor(k,id);info.textContent=names[cat.selectedIndex]+'　/　'+reg.of(market.value)+'　/　'+shop.selectedOptions[0].text+'　·　'+d+[' 日榜',' 起的周榜',' 起的月榜'][period];show()}catch{if(id===seq)notice('暂时无法读取归档，请稍后刷新。')}}
 cat.onchange=shop.onchange=dates;dateBox.onchange=load;search.oninput=sort.onchange=show;
 let countryRequest=0;async function switchMarket(){const id=++countryRequest;seq++;current=null;cards.replaceChildren();index={};dateBox.replaceChildren();info.textContent='正在读取'+reg.of(market.value)+'榜单…';logos={};let code=market.value;try{const [x,images]=await Promise.all([read('index-'+code),logoCache[code]||read('logos-'+code).catch(()=>({}))]);if(id!==countryRequest)return;logos=images;if(Object.keys(images).length)logoCache[code]=images;if(id!==countryRequest)return;index=x;dates()}catch{if(id===countryRequest){dates();info.textContent='该市场归档还未就绪，请稍后刷新或查看原榜。'}}}
-market.onchange=switchMarket;switchMarket()
+const publicRoot='https://eli-585.github.io/rankwave/', params=new URLSearchParams(location.search), mode=location.hash==='#radar'?'radar':params.has('app')?'detail':'list'
+const markers=['全部','新入榜','首次发现','连涨3天','飙升','骤降'],days=86400000
+let signal=0, daily=[], version=0
+const keyOf=r=>r?.[5]?.split('?')[0].split('/').filter(Boolean).pop()||r?.[1]+'|'+r?.[2]
+const dateOf=k=>k.slice(4,14)
+function flags(r,prev=[],isFirst=false){
+ let out=[],delta=r[3]
+ if(r[6]||r[0]+delta>100||prev[0]?.length===100&&!prev[0].some(x=>keyOf(x)===keyOf(r)))out.push(1)
+ if(isFirst)out.push(2)
+ let last=r[0],streak=0
+ for(let a of prev){let p=a?.find(x=>keyOf(x)===keyOf(r));if(!p||p[0]<=last)break;streak++;last=p[0]}
+ if(streak>=3)out.push(3)
+ if(delta>=20)out.push(4)
+ if(delta<=-20)out.push(5)
+ return out
+}
+function badge(a){return a.map(x=>'<i class="mark m'+x+'">'+markers[x]+'</i>').join('')}
+const dayKey=(d,s,c)=>'day-'+d+'-'+s+'-'+c
+const shift=(d,i)=>new Date(Date.parse(d)-days*i).toISOString().slice(0,10)
+async function get(k){if(!cache[k])cache[k]=await read(k);return cache[k]}
+function deep(r,i,c=market.value,t=cat.value,s=shop.value){
+ return '?'+new URLSearchParams({app:keyOf(r),name:r[1],market:c,cat:t,store:s,chart:i})
+}
+function trend(r,i,c,t,s){return '<a class="trend" title="每日排名趋势" aria-label="查看 '+esc(r[1])+' 每日排名" target="_blank" rel="noopener" href="'+esc(deep(r,i,c,t,s))+'"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M6 16l5-6 4 3 6-9"/></svg></a>'}
+function getFlags(r,i){
+ if(period)return flags(r).filter(x=>x>=4||x===1)
+ let prior=daily.map(a=>a?.[i])
+ return flags(r,prior,firsts[shop.value+'|'+cat.value+'|'+i+'|'+keyOf(r)]===dateOf(dateBox.value))
+}
+let firsts={}
+async function historyFor(k,v){
+ daily=[];firsts={}
+ if(period||!k)return
+ let c=market.value,t=cat.value,s=shop.value
+ let [a,...b]=await Promise.all([get('first-'+c).catch(()=>({})),...[1,2,3].map(async n=>{let file=dayKey(shift(dateOf(k),n),s,c);if(index[file]?.includes(t))return (await get(file).catch(()=>({})))[t]})])
+ if(v===seq){firsts=a;daily=b;show()}
+}
+function filters(){
+ const ids=period?[0,1,4,5]:[0,1,2,3,4,5]
+ if(!ids.includes(signal))signal=0
+ buttons('flags',ids.map(i=>markers[i]),ids.indexOf(signal),j=>{signal=ids[j];show()})
+}
+function htmlLink(r){return String(r[5]).startsWith('https://appmagic.rocks/')?'<a target="_blank" rel="noopener" href="'+esc(r[5])+'">'+logo(r[5],r[1])+'</a>':logo(r[5],r[1])}
+function initParams(){
+ for(let x of [cat,market,shop])if([...x.options].some(o=>o.value===params.get(x.id)))x.value=params.get(x.id)
+}
+let compare=new Set(),windowSize=7,chart=Number(params.get('chart'))||0
+if(!titles[chart])chart=0
+async function detail(){
+ const v=++version,c=market.value,t=cat.value,s=shop.value,id=params.get('app')
+ const list=[c,...countries.filter(x=>x!==c&&compare.has(x))]
+ const palette=['#087f73','#da6a31','#5554cc','#c03686','#377fcd','#817413']
+ const idx=await Promise.all(list.map(x=>get('index-'+x).catch(()=>({}))))
+ let ks=idx.flatMap((o,j)=>Object.keys(o).filter(k=>k.startsWith('day-')&&k.endsWith('-'+s+'-'+list[j])&&o[k].includes(t)).map(dateOf)).sort()
+ if(v!==version)return
+ if(!ks.length){el('panel').textContent='当前市场暂无日榜归档';return}
+ let end=ks.at(-1),length=Math.min(windowSize,1+(Date.parse(end)-Date.parse(ks[0]))/days),dates=Array.from({length},(_,i)=>shift(end,length-1-i))
+ let series=[]
+ el('panel').textContent='正在读取日榜…'
+ for(let j=0;j<list.length;j++){
+ let data=[]
+ for(let start=0;start<length;start+=6){
+ if(v!==version)return
+ data.push(...await Promise.all(dates.slice(start,start+6).map(async d=>{
+ let k=dayKey(d,s,list[j]);if(!idx[j][k]?.includes(t))return null
+ let a=(await get(k).catch(()=>({})))[t];return a?.map(rows=>rows.length?rows.find(x=>keyOf(x)===id)||false:null)??null})))}
+ series.push(data)}
+ if(v!==version)return
+ let main=series[0],valid=main.flatMap(x=>x?.[chart]?[x[chart][0]]:[]),r=main.flatMap(a=>a||[]).filter(Boolean).at(-1)
+ const rank=x=>x===false?'未入榜':x?'#'+x[0]:'无数据'
+ let svg='<svg style="width:100%;min-width:530px" viewBox="0 0 760 285" role="img" aria-label="排名折线图，第1名在上方">'
+ let X=i=>length===1?390:50+680*i/(length-1),Y=n=>20+220*(n-1)/99
+ for(let n of [1,25,50,75,100])svg+='<path d="M48 '+Y(n)+'H740" stroke="#dae2ec"/><text x="7" y="'+(Y(n)+5)+'">#'+n+'</text>'
+ dates.forEach((d,i)=>{if(i%Math.ceil(length/7)===0||i===length-1&&length<=7)svg+='<text x="'+X(i)+'" y="268" text-anchor="middle">'+d.slice(5)+'</text>'})
+ series.forEach((a,j)=>{let last=null;a.forEach((z,i)=>{let row=z?.[chart];if(!row){last=null;return}let x=X(i),y=Y(row[0]);if(last)svg+='<path d="M'+last+'L'+x+' '+y+'" stroke="'+palette[j]+'" stroke-width="2.6"/>';last=x+' '+y;svg+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+palette[j]+'"><title>'+reg.of(list[j])+' '+dates[i]+' #'+row[0]+'</title></circle>'})})
+ el('panel').innerHTML='<div class="line"><strong>'+esc(r?.[2]||'')+'</strong><b>当前 '+rank(main.at(-1)?.[chart])+'　区间最佳 '+(valid.length?'#'+Math.min(...valid):'—')+'</b></div><p>'+list.map((x,j)=>'<b style="color:'+palette[j]+'">● '+reg.of(x)+'</b>').join('　')+'</p><div style="overflow:auto">'+svg+'</svg></div><p>第 1 名在最上方。缺少归档或未入榜时断线。'+(length<windowSize?'现有归档跨度仅 '+length+' 天。':'')+'</p><h3>'+reg.of(c)+' · 每日明细</h3><table><tr><th>日期</th>'+titles.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+dates.map((d,i)=>'<tr><td>'+d+'</td>'+titles.map((_,j)=>'<td>'+rank(main[i]?.[j])+'</td>').join('')+'</tr>').reverse().join('')+'</table>'
+}
+
+async function radar(){
+ let v=++version,s=shop.value,m=new Map(),labels=[]
+ info.textContent='汇总各市场日榜…';cards.innerHTML=''
+ await Promise.all(countries.map(async c=>{
+ let idx=await get('index-'+c).catch(()=>({})),k=Object.keys(idx).filter(x=>x.startsWith('day-')&&x.endsWith('-'+s+'-'+c)&&idx[x].includes(cat.value)).sort().pop()
+ if(!k)return
+ let d=dateOf(k),t=cat.value
+ let [a,...b]=await Promise.all([0,1,2,3].map(async n=>{let f=dayKey(shift(d,n),s,c);if(idx[f]?.includes(t))return (await get(f).catch(()=>({})))[t]}))
+ if(!a||v!==version)return
+ labels.push(reg.of(c)+' '+d.slice(5))
+ let first=await get('first-'+c).catch(()=>({}))
+ a.forEach((rows,i)=>{if(tab&&tab!==i+1)return
+ for(let r of rows){
+ if(excludedAI(r)||!(r[1]+' '+r[2]).toLowerCase().includes(search.value.trim().toLowerCase()))continue
+ let f=flags(r,b.map(y=>y?.[i]),first[s+'|'+t+'|'+i+'|'+keyOf(r)]===d)
+ if(!f.length||signal&&!f.includes(signal))continue
+ let id=keyOf(r),o=m.get(id)||{r,lines:[],score:0}
+ o.score=Math.max(o.score,Math.abs(r[3]))
+ o.lines.push('<div class="row">'+reg.of(c)+' · '+titles[i]+' #'+r[0]+'　'+(r[3]>0?'↑'+r[3]:r[3]<0?'↓'+(-r[3]):'—')+badge(f)+trend(r,i,c,t,s)+'</div>')
+ m.set(id,o)
+ }})
+ }))
+ if(v!==version)return
+ info.textContent=m.size+' 款异动产品 · '+(labels.join(' / ')||'暂无归档')
+ cards.className='single';cards.innerHTML=[...m.values()].sort((a,b)=>b.score-a.score).map(o=>'<article><h3>'+esc(o.r[1])+'</h3>'+o.lines.join('')+'</article>').join('')||'<p>暂无匹配记录</p>'
+}
+initParams()
+addEventListener('hashchange',()=>location.reload())
+if(mode==='list'){market.onchange=switchMarket;switchMarket()}
+else{
+ source.remove();dateBox.parentNode.remove();sort.parentNode.remove()
+ document.querySelector('h1').textContent=mode==='detail'?params.get('name'):'异动雷达'
+ if(mode==='detail'){
+ search.remove();info.textContent='日榜趋势 · 可勾选其他市场对比，同一产品按 AppMagic ID 匹配。'
+ el('flags').remove();cards.outerHTML='<div id="compare"></div><article id="panel"></article>'
+ function refresh(){
+ params.set('market',market.value);params.set('store',shop.value);params.set('cat',cat.value);params.set('chart',chart);params.set('range',windowSize)
+ history.replaceState(null,'','?'+params)
+ buttons('period',['近7天','近30天','全部'],[7,30,99999].indexOf(windowSize),j=>{windowSize=[7,30,99999][j];refresh()})
+ buttons('tabs',titles,chart,j=>{chart=j;refresh()})
+ el('compare').innerHTML=countries.filter(c=>c!==market.value).map(c=>'<label><input type="checkbox" value="'+c+'" '+(compare.has(c)?'checked':'')+'>'+reg.of(c)+'</label>').join(' ')
+ detail()
+ }
+ windowSize=[7,30,99999].includes(+params.get('range'))?+params.get('range'):7
+ el('compare').onchange=e=>{compare[e.target.checked?'add':'delete'](e.target.value);refresh()}
+ cat.onchange=market.onchange=shop.onchange=refresh;refresh()
+ }else{
+ market.parentNode.remove()
+ function scan(){buttons('tabs',['全部',...titles],tab,i=>{tab=i;scan()});buttons('flags',markers,signal,i=>{signal=i;scan()});radar()}
+ cat.onchange=shop.onchange=search.oninput=scan;scan()
+ }
+}
 </script></html>
+
+
