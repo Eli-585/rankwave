@@ -69,7 +69,7 @@ jobs:
                           header=page.locator('body').inner_text().splitlines()[:50]
                           assert country in [x.strip() for x in header], 'market not confirmed '+str(header[:29])
                           icons=page.locator('.g-item').evaluate_all('''els=>els.map(e=>[e.querySelector('.g-app-name')?.href,e.querySelector('img.application-image')?.getAttribute('src')])''')
-                          rows=page.locator('.g-item').evaluate_all('''els=>els.filter(e=>e.querySelector('.g-app-name')).map(e=>{let a=e.querySelector('.g-app-name'),d=e.querySelector('.diff-up'),n=e.querySelector('.top-position-number');return [+n.innerText,a.innerText,e.querySelector('.app-description')?.innerText.split('\\n').slice(1).join(' '),Number(d?.textContent)||0,e.innerText.split('\\n').at(-1),a.href]})''')
+                          rows=page.locator('.g-item').evaluate_all('''els=>els.filter(e=>e.querySelector('.g-app-name')).map(e=>{let a=e.querySelector('.g-app-name'),d=e.querySelector('.diff-up'),n=e.querySelector('.top-position-number');return [+n.innerText,a.innerText,e.querySelector('.app-description')?.innerText.split('\\n').slice(1).join(' '),Number(d?.textContent)||0,e.innerText.split('\\n').at(-1),a.href,!!e.querySelector('.diff-new:not([hidden])')?.getClientRects().length]})''')
                           sizes=page.locator('.rows-wrap > .col').evaluate_all("cs=>cs.map(c=>c.querySelectorAll('.g-item .g-app-name').length)")
                           assert len(sizes)==3 and sizes[0] and sum(sizes)==len(rows), sizes
                           charts=[]
@@ -97,6 +97,22 @@ jobs:
                       file.write_text(json.dumps(data,ensure_ascii=False))
                       index[key]=list(data)
                       db.write_text(json.dumps(index,ensure_ascii=False))
+                  if period=='day':
+                      seen_file=root/('first-'+country+'.json')
+                      seen=json.loads(seen_file.read_text()) if seen_file.exists() else {}
+                      prefix=(store or '0')+'|'
+                      seen={k:v for k,v in seen.items() if not k.startswith(prefix)}
+                      started=set()
+                      for day in sorted(index):
+                          if not day.startswith('day-') or not day.endswith('-'+(store or '0')+'-'+country): continue
+                          for category,lists in json.loads((root/(day+'.json')).read_text()).items():
+                              for pos,entries in enumerate(lists):
+                                  group=prefix+category+'|'+str(pos)+'|'
+                                  for entry in entries:
+                                      app=entry[5].split('?')[0].rstrip('/').split('/')[-1]
+                                      seen.setdefault(group+app,day[4:14] if group in started else '')
+                                  if len(entries)==100: started.add(group)
+                      seen_file.write_text(json.dumps(seen,ensure_ascii=False))
                 if store=='' and period=='day' and count:
                     import subprocess
                     subprocess.run(['bash','-ec',"git config user.name 'github-actions[bot]'\ngit config user.email '41898282+github-actions[bot]@users.noreply.github.com'\ngh auth setup-git\ngit add data/*.json\ngit diff --cached --quiet && exit 0\ngit commit -m \"Update $MARKETS rankings\"\nfor retry in 1 2 3 4; do\ngit pull --rebase origin main\ngit push origin HEAD:main && exit 0\nsleep $((retry*4))\ndone\nexit 1"],check=True)
